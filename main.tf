@@ -14,6 +14,7 @@ resource "wireguard_asymmetric_key" "clients" {
 }
 
 ###---
+# https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server_network
 
 #we have `apply_to` in firewall, for this we need to pull k3s master node
 data "hcloud_server" "master1" {
