@@ -1,2 +1,2 @@
-hcloud_token = "q0vVbDudK0d1mL65AYNM1xOc2NH3JEqjny3jwj8z5pxxMiIGBPpl4N0Q52avWoDu"
+hcloud_token = "YEAH ITS TOKEN HERE"
 client_count = 1
