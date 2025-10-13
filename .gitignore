@@ -5,3 +5,4 @@ terraform.tfstate.backup
 configs/
 *ssh*
 *key*
+terraform.tfvars

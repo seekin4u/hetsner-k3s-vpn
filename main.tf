@@ -21,104 +21,104 @@ data "hcloud_server" "master1" {
   name = "cloud-master1"
 }
 
- #General firewall for the cluster and vpn
-resource "hcloud_firewall" "vpn" {
-  name = "cloud"
+#General firewall for the cluster and vpn
+# resource "hcloud_firewall" "vpn" {
+#   name = "cloud"
 
-  rule {
-    description     = "Allow ICMP (ping)"
-    destination_ips = []
-    direction       = "in"
-    protocol        = "icmp"
-    source_ips      = [
-      "0.0.0.0/0",
-      "::/0",
-    ]
-  }
+#   rule {
+#     description     = "Allow ICMP (ping)"
+#     destination_ips = []
+#     direction       = "in"
+#     protocol        = "icmp"
+#     source_ips      = [
+#       "0.0.0.0/0",
+#       "::/0",
+#     ]
+#   }
 
-  rule {
-    description     = "Allow Wireguard trafic in"
-    destination_ips = []
-    direction       = "in"
-    protocol        = "udp"
-    port            = "51820"
-    source_ips      = [
-      "0.0.0.0/0",
-      "::/0"
-    ]
-  }
+#   rule {
+#     description     = "Allow Wireguard trafic in"
+#     destination_ips = []
+#     direction       = "in"
+#     protocol        = "udp"
+#     port            = "51820"
+#     source_ips      = [
+#       "0.0.0.0/0",
+#       "::/0"
+#     ]
+#   }
 
-  rule {
-    description     = "Allow Kubernetes API access to allowed networks"
-    destination_ips = []
-    direction       = "in"
-    port            = "6443"
-    protocol        = "tcp"
-    source_ips      = [
-      "0.0.0.0/0",
-    ]
-  }
+#   rule {
+#     description     = "Allow Kubernetes API access to allowed networks"
+#     destination_ips = []
+#     direction       = "in"
+#     port            = "6443"
+#     protocol        = "tcp"
+#     source_ips      = [
+#       "0.0.0.0/0",
+#     ]
+#   }
 
-  rule {
-    description     = "Allow SSH port"
-    destination_ips = []
-    direction       = "in"
-    port            = "22"
-    protocol        = "tcp"
-    source_ips      = [
-      "0.0.0.0/0",
-    ]
-  }
+#   rule {
+#     description     = "Allow SSH port"
+#     destination_ips = []
+#     direction       = "in"
+#     port            = "22"
+#     protocol        = "tcp"
+#     source_ips      = [
+#       "0.0.0.0/0",
+#     ]
+#   }
 
-  rule {
-    description     = "Allow all TCP traffic between nodes on the private network"
-    destination_ips = []
-    direction       = "in"
-    port            = "any"
-    protocol        = "tcp"
-    source_ips      = [
-      "10.0.0.0/16",
-    ]
-  }
-  rule {
-    description     = "Allow all UDP traffic between nodes on the private network"
-    destination_ips = []
-    direction       = "in"
-    port            = "any"
-    protocol        = "udp"
-    source_ips      = [
-      "10.0.0.0/16",
-    ]
-  }
+#   rule {
+#     description     = "Allow all TCP traffic between nodes on the private network"
+#     destination_ips = []
+#     direction       = "in"
+#     port            = "any"
+#     protocol        = "tcp"
+#     source_ips      = [
+#       "10.0.0.0/16",
+#     ]
+#   }
+#   rule {
+#     description     = "Allow all UDP traffic between nodes on the private network"
+#     destination_ips = []
+#     direction       = "in"
+#     port            = "any"
+#     protocol        = "udp"
+#     source_ips      = [
+#       "10.0.0.0/16",
+#     ]
+#   }
 
-  rule {
-    description     = "Node port range TCP"
-    destination_ips = []
-    direction       = "in"
-    port            = "30000-32767"
-    protocol        = "tcp"
-    source_ips      = [
-      "0.0.0.0/0",
-      "::/0",
-    ]
-  }
+#   rule {
+#     description     = "Node port range TCP"
+#     destination_ips = []
+#     direction       = "in"
+#     port            = "30000-32767"
+#     protocol        = "tcp"
+#     source_ips      = [
+#       "0.0.0.0/0",
+#       "::/0",
+#     ]
+#   }
 
-  rule {
-    description     = "Node port range UDP"
-    destination_ips = []
-    direction       = "in"
-    port            = "30000-32767"
-    protocol        = "udp"
-    source_ips      = [
-      "0.0.0.0/0",
-      "::/0",
-    ]
-  }
+#   rule {
+#     description     = "Node port range UDP"
+#     destination_ips = []
+#     direction       = "in"
+#     port            = "30000-32767"
+#     protocol        = "udp"
+#     source_ips      = [
+#       "0.0.0.0/0",
+#       "::/0",
+#     ]
+#   }
 
-  apply_to {
-    label_selector = "cluster=cloud"
-  }
-}
+#   apply_to {
+#     label_selector = "cluster=cloud"
+#   }
+# }
 
 # Rendered cloud-init for VPN server
 data "template_file" "cloud_init" {
